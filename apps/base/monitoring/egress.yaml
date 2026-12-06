@@ -30,3 +30,14 @@ metadata:
 spec:
   type: ExternalName
   externalName: placeholder
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chronos-egress
+  namespace: monitoring
+  annotations:
+    tailscale.com/tailnet-ip: "100.109.167.97"
+spec:
+  type: ExternalName
+  externalName: placeholder

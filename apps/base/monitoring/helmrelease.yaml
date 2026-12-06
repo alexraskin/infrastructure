@@ -126,6 +126,9 @@ spec:
               - targets: ["morpheus-egress.monitoring.svc.cluster.local:9100"]
                 labels:
                   instance: morpheus
+              - targets: ["chronos-egress.monitoring.svc.cluster.local:9100"]
+                labels:
+                  instance: chronos
 
         resources:
           requests:

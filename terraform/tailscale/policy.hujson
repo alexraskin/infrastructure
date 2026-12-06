@@ -146,7 +146,7 @@
 		{
 			"src": ["tag:k8s"],
 			"dst": ["100.109.167.97"],
-			"ip":  ["tcp:443"],
+			"ip":  ["tcp:443", "tcp:9100"], // 9100: Prometheus, via apps/base/monitoring/egress.yaml
 		},
 		{
 			"src": ["tag:k8s"],
@@ -269,7 +269,7 @@
 		{
 			"src":    "tag:k8s",
 			"proto":  "tcp",
-			"accept": ["tag:cloud-edge:443", "tag:cloud-edge:9100", "100.109.167.97:443", "hhbox:22", "hhbox:9100", "morpheus:9100", "morpheus:9001"],
+			"accept": ["tag:cloud-edge:443", "tag:cloud-edge:9100", "100.109.167.97:443", "100.109.167.97:9100", "hhbox:22", "hhbox:9100", "morpheus:9100", "morpheus:9001"],
 			"deny": [
 				"100.73.219.120:32400",
 				"${cluster_vip}:6443",

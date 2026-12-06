@@ -24,6 +24,10 @@ configMapGenerator:
     namespace: monitoring
     files:
       - cloud-edge.json=dashboards/cloud-edge.json
+  - name: grafana-dashboard-nas
+    namespace: monitoring
+    files:
+      - nas.json=dashboards/nas.json
 
 generatorOptions:
   disableNameSuffixHash: true

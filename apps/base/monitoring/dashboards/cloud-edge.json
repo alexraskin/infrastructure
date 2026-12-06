@@ -26,10 +26,10 @@
           "uid": "prometheus"
         },
         "query": {
-          "query": "label_values(up{job=\"node-exporter\", service=\"\"}, instance)",
+          "query": "label_values(up{job=\"node-exporter\", service=\"\", instance!=\"chronos\"}, instance)",
           "refId": "node"
         },
-        "definition": "label_values(up{job=\"node-exporter\", service=\"\"}, instance)",
+        "definition": "label_values(up{job=\"node-exporter\", service=\"\", instance!=\"chronos\"}, instance)",
         "refresh": 1,
         "sort": 1,
         "current": {
