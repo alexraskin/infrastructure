@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: tailscale-operator
-      version: "1.104.4"
+      version: "1.x" # Flux follows new releases; narrow the range to pin
       sourceRef:
         kind: HelmRepository
         name: tailscale
@@ -41,8 +41,6 @@ spec:
     proxyConfig:
 
       defaultTags: "tag:k8s"
-      image:
-        tag: "v1.104.4"
 
     ingressClass:
       name: tailscale
