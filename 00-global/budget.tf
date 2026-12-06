@@ -5,6 +5,12 @@ resource "aws_budgets_budget" "monthly" {
   limit_unit   = "USD"
   time_unit    = "MONTHLY"
 
+  # The payer's budget sees the whole organization; member accounts have their own.
+  cost_filter {
+    name   = "LinkedAccount"
+    values = [data.aws_caller_identity.current.account_id]
+  }
+
   dynamic "notification" {
     for_each = ["ACTUAL", "FORECASTED"]
     content {
