@@ -157,7 +157,7 @@
 		{
 			"src": ["tag:k8s"],
 			"dst": ["morpheus"],
-			"ip":  ["tcp:9100"], // Prometheus, via apps/base/monitoring/egress.yaml
+			"ip":  ["tcp:9100", "tcp:9001"], // Prometheus (node, plex exporter), via apps/base/monitoring/egress.yaml
 		},
 
 		// NFS for Plex on morpheus. Morpheus is tag:server; tagging it
@@ -269,7 +269,7 @@
 		{
 			"src":    "tag:k8s",
 			"proto":  "tcp",
-			"accept": ["tag:cloud-edge:443", "tag:cloud-edge:9100", "100.109.167.97:443", "hhbox:22", "hhbox:9100", "morpheus:9100"],
+			"accept": ["tag:cloud-edge:443", "tag:cloud-edge:9100", "100.109.167.97:443", "hhbox:22", "hhbox:9100", "morpheus:9100", "morpheus:9001"],
 			"deny": [
 				"100.73.219.120:32400",
 				"${cluster_vip}:6443",
