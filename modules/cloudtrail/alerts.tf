@@ -14,14 +14,16 @@ locals {
           },
         ]
       }
-      template = "**<event>** by `<who>` from `<ip>` in `<region>`"
+      title = "CloudTrail activity"
+      color = 16096779 # amber
     }
     denied = {
       pattern = {
         "detail-type" = ["AWS API Call via CloudTrail"]
         detail        = { errorCode = [{ prefix = "AccessDenied" }] }
       }
-      template = "**<event>** `<err>` for `<who>` from `<ip>` in `<region>`"
+      title = "CloudTrail access denied"
+      color = 15680580 # red
     }
   }
 }
@@ -95,13 +97,34 @@ resource "aws_cloudwatch_event_target" "discord" {
   input_transformer {
     input_paths = merge(
       {
-        event  = "$.detail.eventName"
-        who    = "$.detail.userIdentity.arn"
-        ip     = "$.detail.sourceIPAddress"
-        region = "$.region"
+        event   = "$.detail.eventName"
+        service = "$.detail.eventSource"
+        who     = "$.detail.userIdentity.arn"
+        ip      = "$.detail.sourceIPAddress"
+        region  = "$.region"
+        account = "$.account"
+        time    = "$.time"
       },
       each.key == "denied" ? { err = "$.detail.errorCode" } : {},
     )
-    input_template = "{\"content\": \"${local.alerts[each.key].template}\"}"
+    # Hand-written: jsonencode would escape the <placeholder> brackets.
+    input_template = <<-EOT
+      {
+        "embeds": [{
+          "author": {"name": "${local.alerts[each.key].title}"},
+          "title": "<event>",
+          "description": "`<who>`",
+          "color": ${local.alerts[each.key].color},
+          "fields": [
+            %{if each.key == "denied"}{"name": "Error", "value": "`<err>`", "inline": false},%{endif}
+            {"name": "Service", "value": "<service>", "inline": true},
+            {"name": "Account", "value": "<account>", "inline": true},
+            {"name": "Region", "value": "<region>", "inline": true},
+            {"name": "Source IP", "value": "<ip>", "inline": true}
+          ],
+          "timestamp": "<time>"
+        }]
+      }
+    EOT
   }
 }
