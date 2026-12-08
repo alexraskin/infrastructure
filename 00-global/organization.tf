@@ -9,6 +9,7 @@ resource "aws_organizations_organizational_unit" "workloads" {
 locals {
   workload_accounts = {
     baleh = { email_secret = "baleh_account_email", budget = 30 }
+    netwx = { email_secret = "netwx_account_email", budget = 5 }
   }
 }
 

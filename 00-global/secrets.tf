@@ -14,6 +14,7 @@ locals {
       discord_webhook_url = "Discord webhook CloudTrail alerts post to"
       contact_phone       = "Phone on the account's alternate contacts, +1-555-555-5555 form"
       baleh_account_email = "Root email of the baleh member account (unique across AWS)"
+      netwx_account_email = "Root email of the netwx member account (unique across AWS)"
     }
     oci = {
       tenancy_ocid     = "OCI tenancy, for the oracle and edge roots"
