@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: talos-worker-2
       containers:
         - name: ultrafeeder
-          image: ghcr.io/sdr-enthusiasts/docker-adsb-ultrafeeder:telegraf-build-1001 # {"$imagepolicy": "flux-system:ultrafeeder"}
+          image: ghcr.io/sdr-enthusiasts/docker-adsb-ultrafeeder:telegraf-build-1002 # {"$imagepolicy": "flux-system:ultrafeeder"}
           envFrom:
             - secretRef:
                 name: adsb-env
