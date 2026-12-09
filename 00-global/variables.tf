@@ -27,3 +27,9 @@ variable "dnssec_publish_ds" {
   type        = bool
   default     = true
 }
+
+variable "porkbun_domain" {
+  description = "Domain registered and served at Porkbun (modules/porkbun-domain)"
+  type        = string
+  default     = "raskin.de"
+}
