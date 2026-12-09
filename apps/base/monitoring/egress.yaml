@@ -41,3 +41,14 @@ metadata:
 spec:
   type: ExternalName
   externalName: placeholder
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: desktop-egress
+  namespace: monitoring
+  annotations:
+    tailscale.com/tailnet-ip: "100.121.60.28"
+spec:
+  type: ExternalName
+  externalName: placeholder

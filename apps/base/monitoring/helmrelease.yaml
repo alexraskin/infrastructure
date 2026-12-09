@@ -129,6 +129,11 @@ spec:
               - targets: ["chronos-egress.monitoring.svc.cluster.local:9100"]
                 labels:
                   instance: chronos
+          - job_name: windows-exporter
+            static_configs:
+              - targets: ["desktop-egress.monitoring.svc.cluster.local:9182"]
+                labels:
+                  instance: desktop
 
         resources:
           requests:
