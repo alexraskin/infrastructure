@@ -28,6 +28,10 @@ configMapGenerator:
     namespace: monitoring
     files:
       - nas.json=dashboards/nas.json
+  - name: grafana-dashboard-windows
+    namespace: monitoring
+    files:
+      - windows.json=dashboards/windows.json
 
 generatorOptions:
   disableNameSuffixHash: true
