@@ -12,8 +12,8 @@ spec:
         - alert: TargetDown
           expr: |
             100 * (
-              count by (cluster, job, namespace, service) (up == 0)
-                / count by (cluster, job, namespace, service) (up)
+              count by (cluster, job, namespace, service) (up{job!="windows-exporter"} == 0)
+                / count by (cluster, job, namespace, service) (up{job!="windows-exporter"})
             ) > 10
           for: 30m
           labels:
