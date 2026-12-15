@@ -42,6 +42,15 @@
 			"users":  ["autogroup:nonroot"],
 		},
 
+		// Disposable GPU workers (khatoon). Their own tag, not tag:server, so a
+		// worker gets no NFS and muse can't reach it.
+		{
+			"action": "accept",
+			"src":    ["tag:ssh-admin"],
+			"dst":    ["tag:gpu-worker"],
+			"users":  ["autogroup:nonroot"],
+		},
+
 		// Muse agent over Tailscale SSH. `accept`, not `check`: a tag source
 		// has no human identity to re-verify, and a check would hang a
 		// non-interactive login. Destination must be a tag, not a host
@@ -196,7 +205,7 @@
 		},
 		{
 			"src": ["tag:ssh-admin"],
-			"dst": ["tag:cloud-edge", "hhbox"],
+			"dst": ["tag:cloud-edge", "hhbox", "tag:gpu-worker"],
 			"ip":  ["tcp:22"],
 		},
 		{
@@ -238,6 +247,8 @@
 		"tag:ssh-admin": [],
 
 		"tag:ci": [],
+
+		"tag:gpu-worker": [],
 	},
 
 	"autoApprovers": {
@@ -313,7 +324,7 @@
 		{
 			"src":    "tag:ssh-admin",
 			"proto":  "tcp",
-			"accept": ["tag:cloud-edge:22", "hhbox:22"],
+			"accept": ["tag:cloud-edge:22", "hhbox:22", "tag:gpu-worker:22"],
 			"deny":   ["tag:cloud-edge:443", "${cluster_vip}:6443", "chronos:22"],
 		},
 		{
@@ -351,6 +362,12 @@
 			"src":    "tag:ssh-admin",
 			"dst":    ["tag:cloud-edge"],
 			"accept": ["root"],
+		},
+		{
+			"src":    "tag:ssh-admin",
+			"dst":    ["tag:gpu-worker"],
+			"accept": ["ubuntu"],
+			"deny":   ["root"],
 		},
 		{
 			"src":  "tag:muse",
