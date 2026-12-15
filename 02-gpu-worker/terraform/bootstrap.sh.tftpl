@@ -1,0 +1,41 @@
+#!/bin/bash
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+
+# Bring up the recovery shell before Tailscale. Avoid installing a second agent.
+start_ssm() {
+  if systemctl cat amazon-ssm-agent.service >/dev/null 2>&1; then
+    systemctl enable --now amazon-ssm-agent.service
+  else
+    snap list amazon-ssm-agent >/dev/null 2>&1 || snap install amazon-ssm-agent --classic || return 1
+    snap start --enable amazon-ssm-agent
+  fi
+}
+start_ssm || echo "SSM Agent startup failed, continuing with Tailscale" >&2
+
+curl -fsSL --retry 5 https://pkgs.tailscale.com/stable/ubuntu/noble.noarmor.gpg -o /usr/share/keyrings/tailscale-archive-keyring.gpg
+curl -fsSL --retry 5 https://pkgs.tailscale.com/stable/ubuntu/noble.tailscale-keyring.list -o /etc/apt/sources.list.d/tailscale.list
+apt-get -o Acquire::Retries=5 update
+apt-get -o DPkg::Lock::Timeout=180 install -y tailscale
+systemctl enable --now tailscaled
+
+# The DLAMI includes AWS CLI. Keep the one-use key off disk after enrollment.
+umask 077
+key=$(mktemp /run/gpu-key.XXXXXX)
+trap 'rm -f "$key"' EXIT
+AWS_MAX_ATTEMPTS=10 aws ssm get-parameter --region us-east-1 --with-decryption \
+  --name '${key_path}' --query Parameter.Value --output text > "$key"
+tailscale up --ssh --hostname=gpu-worker --advertise-tags=tag:gpu-worker --auth-key="file:$key"
+rm -f "$key"
+umask 022
+
+# Nitro enumerates NVMe devices in arbitrary order. Exclude local SSDs and
+# refuse to format anything except a single blank 120 GiB EBS disk.
+udevadm settle
+disk=$(lsblk -bdnpo NAME,SIZE,SERIAL | awk '$2 == 120*1024^3 && $3 ~ /^vol/ {print $1}')
+[[ -b "$disk" && -z "$(wipefs -n "$disk")" ]]
+mkfs.ext4 -m 0 -L models "$disk"
+mkdir -p /models
+echo 'LABEL=models /models ext4 defaults,nofail 0 2' >> /etc/fstab
+mount /models
+chown ubuntu:ubuntu /models

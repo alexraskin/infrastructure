@@ -261,3 +261,23 @@ mise run kubeconfig
 mise run cilium
 mise run status
 """
+
+[tasks."gpu:plan"]
+run = "scripts/tf.sh gpu plan"
+
+[tasks."gpu:apply"]
+run = "scripts/tf.sh gpu apply"
+
+[tasks."gpu:destroy"]
+run = "scripts/tf.sh gpu destroy"
+
+[tasks."gpu:enroll"]
+run = "bash 02-gpu-worker/enroll.sh"
+
+[tasks."gpu:ssm"]
+description = "Open a Session Manager shell on the GPU worker"
+run = """
+set -eu
+target=$(scripts/tf.sh gpu output -raw instance_id)
+aws ssm start-session --region us-east-1 --target "$target"
+"""

@@ -5,7 +5,7 @@
 #   scripts/tf.sh <root> init                   re-resolve providers
 #   scripts/tf.sh roots                         the dirs CI and the lint tasks read
 #
-# Roots: global proxmox oracle tailscale edge
+# Roots: global proxmox oracle tailscale edge gpu
 #
 # State is in S3 (alexraskin-tfstate, under infrastructure/), and the backend
 # takes its credentials from the environment: `aws sso login` locally, an OIDC
@@ -23,20 +23,21 @@ root_dir() {
   oracle) echo terraform/oracle ;;
   tailscale) echo terraform/tailscale ;;
   edge) echo 01-cloud-edge/terraform ;;
+  gpu) echo 02-gpu-worker/terraform ;;
   *) return 1 ;;
   esac
 }
 
 if [ "${1:-}" = roots ]; then
-  for r in global edge tailscale oracle proxmox; do root_dir "$r"; done | sort
+  for r in global edge gpu tailscale oracle proxmox; do root_dir "$r"; done | sort
   exit 0
 fi
 
-root=${1:?usage: tf.sh <root> <terraform args ...>   (roots: global proxmox oracle tailscale edge)}
+root=${1:?usage: tf.sh <root> <terraform args ...>   (roots: global proxmox oracle tailscale edge gpu)}
 shift
 dir=$(root_dir "$root") || {
   echo "unknown root: $root" >&2
-  echo "  one of: global proxmox oracle tailscale edge" >&2
+  echo "  one of: global proxmox oracle tailscale edge gpu" >&2
   exit 1
 }
 

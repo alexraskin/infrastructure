@@ -7,6 +7,7 @@ on:
     paths:
       - "00-global/**"
       - "01-cloud-edge/terraform/**"
+      - "02-gpu-worker/**"
       - "terraform/**"
       - "modules/**"
       - ".tflint.hcl"
@@ -17,6 +18,7 @@ on:
     paths:
       - "00-global/**"
       - "01-cloud-edge/terraform/**"
+      - "02-gpu-worker/**"
       - "terraform/**"
       - "modules/**"
       - ".tflint.hcl"
@@ -63,6 +65,7 @@ jobs:
         dir:
           - 00-global
           - 01-cloud-edge/terraform
+          - 02-gpu-worker/terraform
           - modules/acme-route53-user
           - modules/github-oidc-role
           - modules/ssm-params
@@ -141,7 +144,7 @@ jobs:
       - name: terraform-docs is up to date
         uses: terraform-docs/gh-actions@6de6da0cefcc6b4b7a5cbea4d79d97060733093c # v1.4.1
         with:
-          working-dir: 00-global,01-cloud-edge/terraform,modules/acme-route53-user,modules/github-oidc-role,modules/route53-records,modules/ssm-params,terraform/oracle,terraform/proxmox,terraform/tailscale
+          working-dir: 00-global,01-cloud-edge/terraform,02-gpu-worker/terraform,modules/acme-route53-user,modules/github-oidc-role,modules/route53-records,modules/ssm-params,terraform/oracle,terraform/proxmox,terraform/tailscale
           config-file: .pre-commit-config.tfdocs.yml
           output-file: README.md
           output-method: inject
