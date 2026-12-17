@@ -7,6 +7,7 @@ variable "cluster" {
     gateway            = string
     prefix             = number
     nameservers        = list(string)
+    time_servers       = list(string)
     bootstrap          = string
     install_disk       = string
     talos_version      = string

@@ -82,6 +82,7 @@
 
   time.timeZone = "UTC";
   services.timesyncd.enable = true;
+  networking.timeServers = [ "169.254.169.254" ];
   documentation.enable = false;
   documentation.nixos.enable = false;
   system.stateVersion = "25.05";

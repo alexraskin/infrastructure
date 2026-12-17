@@ -29,3 +29,17 @@ resource "proxmox_apt_standard_repository" "no_subscription" {
   node   = var.pve_node
   handle = "no-subscription"
 }
+
+resource "terraform_data" "pve_ntp" {
+  triggers_replace = [local.cluster.time_servers, filesha256("${path.module}/../../scripts/pve-ntp.sh")]
+
+  provisioner "local-exec" {
+    command = "${path.module}/../../scripts/pve-ntp.sh"
+
+    environment = {
+      PVE_HOST     = local.pve_host
+      PVE_USER     = var.pve_ssh_username
+      TIME_SERVERS = join(" ", local.cluster.time_servers)
+    }
+  }
+}

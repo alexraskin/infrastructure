@@ -48,9 +48,15 @@ locals {
     })
   }
 
+  timesync_patch = yamlencode({
+    apiVersion = "v1alpha1"
+    kind       = "TimeSyncConfig"
+    ntp        = { servers = local.cluster.time_servers }
+  })
+
   node_patches = {
     for name, node in local.nodes : name => concat(
-      [local.common_patch[name], local.hostname_patch[name]],
+      [local.common_patch[name], local.hostname_patch[name], local.timesync_patch],
       node.role == "controlplane" ? [local.cluster_patch] : local.pv_volume_patches,
       node.role == "db" ? [local.db_patch, local.db_volume_patch] : [],
     )
