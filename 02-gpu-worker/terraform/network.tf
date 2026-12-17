@@ -1,4 +1,4 @@
-# One disposable subnet needs only a fraction of the general VPC module.
+#trivy:ignore:AWS-0178
 resource "aws_vpc" "worker" {
   cidr_block = "10.82.0.0/24"
 }

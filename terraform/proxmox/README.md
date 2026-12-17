@@ -13,10 +13,11 @@
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.73.0 |
-| <a name="provider_proxmox"></a> [proxmox](#provider\_proxmox) | 0.111.1 |
-| <a name="provider_talos"></a> [talos](#provider\_talos) | 0.11.0 |
-| <a name="provider_time"></a> [time](#provider\_time) | 0.14.1 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.75.0 |
+| <a name="provider_proxmox"></a> [proxmox](#provider\_proxmox) | 0.126.0 |
+| <a name="provider_talos"></a> [talos](#provider\_talos) | 0.12.0 |
+| <a name="provider_terraform"></a> [terraform](#provider\_terraform) | n/a |
+| <a name="provider_time"></a> [time](#provider\_time) | 0.14.2 |
 
 ## Modules
 
@@ -50,6 +51,7 @@
 | [talos_machine_bootstrap.this](https://registry.terraform.io/providers/siderolabs/talos/latest/docs/resources/machine_bootstrap) | resource |
 | [talos_machine_configuration_apply.node](https://registry.terraform.io/providers/siderolabs/talos/latest/docs/resources/machine_configuration_apply) | resource |
 | [talos_machine_secrets.this](https://registry.terraform.io/providers/siderolabs/talos/latest/docs/resources/machine_secrets) | resource |
+| [terraform_data.pve_ntp](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 | [time_sleep.install](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/sleep) | resource |
 | [aws_route53_zone.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/route53_zone) | data source |
 | [aws_ssm_parameter.pve_api_token](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/ssm_parameter) | data source |
@@ -67,7 +69,7 @@
 | <a name="input_backup_retention"></a> [backup\_retention](#input\_backup\_retention) | Job-level prune policy, overriding the storage's own prune-backups | `map(string)` | <pre>{<br/>  "keep-daily": "7",<br/>  "keep-monthly": "3",<br/>  "keep-weekly": "4"<br/>}</pre> | no |
 | <a name="input_backup_schedule"></a> [backup\_schedule](#input\_backup\_schedule) | systemd calendar event for the backup job, in the PVE host's local timezone | `string` | `"*-*-* 02:30"` | no |
 | <a name="input_backup_storage"></a> [backup\_storage](#input\_backup\_storage) | Storage the nightly vzdump writes to (the NFS export on the NAS) | `string` | `"backups"` | no |
-| <a name="input_cluster"></a> [cluster](#input\_cluster) | Cluster-wide settings: addressing, versions, install disk, image extensions | <pre>object({<br/>    name               = string<br/>    domain             = string<br/>    vip                = string<br/>    gateway            = string<br/>    prefix             = number<br/>    nameservers        = list(string)<br/>    bootstrap          = string<br/>    install_disk       = string<br/>    talos_version      = string<br/>    kubernetes_version = string<br/>    extensions         = list(string)<br/>  })</pre> | n/a | yes |
+| <a name="input_cluster"></a> [cluster](#input\_cluster) | Cluster-wide settings: addressing, versions, install disk, image extensions | <pre>object({<br/>    name               = string<br/>    domain             = string<br/>    vip                = string<br/>    gateway            = string<br/>    prefix             = number<br/>    nameservers        = list(string)<br/>    time_servers       = list(string)<br/>    bootstrap          = string<br/>    install_disk       = string<br/>    talos_version      = string<br/>    kubernetes_version = string<br/>    extensions         = list(string)<br/>  })</pre> | n/a | yes |
 | <a name="input_cpu_type"></a> [cpu\_type](#input\_cpu\_type) | QEMU CPU model | `string` | `"host"` | no |
 | <a name="input_disk_format"></a> [disk\_format](#input\_disk\_format) | On-datastore disk format: raw for LVM/ZFS/Ceph, qcow2 for directory storage | `string` | `"raw"` | no |
 | <a name="input_image_datastore"></a> [image\_datastore](#input\_image\_datastore) | Datastore the Talos ISO is downloaded to (needs 'iso' content type) | `string` | `"local"` | no |
