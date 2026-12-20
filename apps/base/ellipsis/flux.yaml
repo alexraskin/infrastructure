@@ -25,6 +25,20 @@ spec:
       sourceRef:
         kind: GitRepository
         name: ellipsis
+  # Remove once the pinned chart includes the agent pull secret.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              group: apps
+              version: v1
+              kind: Deployment
+              name: ellipsis
+            patch: |
+              - op: add
+                path: /spec/template/spec/imagePullSecrets
+                value:
+                  - name: ellipsis-ghcr
   valuesFrom:
     - kind: Secret
       name: ellipsis-aws

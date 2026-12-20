@@ -1,0 +1,23 @@
+apiVersion: v1
+data:
+    .dockerconfigjson: ENC[AES256_GCM,data:xtJ5W0gYr+dT59toRagiQDR6wqgz030wcvKfnIaI19L3EcLJq/AU3QgxpYf5u+ratEovQF/Ww5f9NhmbX1H6XU1ruHsTOAjc3p69QfY2FIvndu32bjEc4TJnRnB1hQ48IO/Z8ezCCBJjL6ZL/CM8rly32CNfqiJREuheU96xQRtfmpnXhvn3DaSsUwEYb5WONd/vCq0wDoZWJJ2IGMZAmOrJELA2OdtmBrbJkh7kH6KMiglQLHyaUI8eoyuf8di5AlIxQCaNJJlrPh9QpxipKEOWNpeZ02NReGrFeqDzFvNwQitdrFFtDJZmP3rsSDHe,iv:QXdiEm9+pWDLhFvNg/5900ufsc5s7E+YA31aARcDjbw=,tag:US+EHQNHkn3GltZNR+c5GA==,type:str]
+kind: Secret
+metadata:
+    name: ellipsis-ghcr
+    namespace: monitoring
+type: kubernetes.io/dockerconfigjson
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBUTUpMMWNpSitGdjByTTQv
+            UlBFaTN5UUxkYm9kZ0h4YkV0M2VEZEdvYkdBCmFKem9LckVCT1o2a2owMUhhUWNx
+            dEVGZTdwdXo5UVpHZklic1dZekx3RjAKLS0tIHFjdytTTE9ORFpxbDdydzlLN2Nw
+            WWF6Q2lEZHB1L3U3bHJhdTZKTUIydWMKjMcWl1b3yiRsKeb8eJQNrUzCfP7zOYlS
+            z2iHY0sEoid9yczbdp3EbJzbqhXWeQEGOeHxnE40zLpLuy1es1Ad7g==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ucjp64s2czgpcfx2adte56fku75d84pwhesnd2wgvnnz46v02euqww5gqw
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-20T01:35:03Z"
+    mac: ENC[AES256_GCM,data:BYeInBiACidu8YMY7iQVWl9VOby1B1SPcRdPd20FECVC8Le7xDg7xlL6a9x0OOESKPaZDeYkjjdtXnlhN624mMGXQq+vlHVDQn010JM74HneAK6Q1K1qsWTNQmUIb0jzFcjKC5Zs9UyxgzHj4mf62ZsBnvi/WsR9ZTZb4hjP4qc=,iv:Y6ck9uSAS8haRtE7mC8MWT+tgVDf6qHPhp9pgQpo2P4=,tag:db+55MP6vbhJw5Cat6fFXQ==,type:str]
+    version: 3.13.3
