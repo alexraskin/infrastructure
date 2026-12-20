@@ -12,15 +12,10 @@ configMapGenerator:
       - unifi-console.pem
     options:
       disableNameSuffixHash: true
-  # unpoller's published dashboards (grafana.com 11311-11315), datasource pinned to uid prometheus
   - name: grafana-dashboard-unifi
     namespace: monitoring
     files:
-      - unifi-sites.json=dashboards/unifi-sites.json
-      - unifi-gateway.json=dashboards/unifi-gateway.json
-      - unifi-uap.json=dashboards/unifi-uap.json
-      - unifi-usw.json=dashboards/unifi-usw.json
-      - unifi-clients.json=dashboards/unifi-clients.json
+      - unifi.json=dashboards/unifi.json
     options:
       disableNameSuffixHash: true
       labels:
