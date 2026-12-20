@@ -1,0 +1,24 @@
+apiVersion: v1
+data:
+    identity: ENC[AES256_GCM,data:iSFf8fIHhACwCWRM/AUTBPrRmTSvIfDnOVWB9l+fDkVSoFhiAfrctIVte3sgZkmMFRz0vH5fpEaT95vX4Ix03y0KVuxLi9WGAkYnXQSJtstXfq8YDpbI3OcbEtuQ8LWq6NGH27djF9I9VQmkqNrMFjEBDHX5K9JcMmadkJqskchOybYW22XUKviESDUSYmGAaBRfQkXdPx33mcr4NhlBL+fJGZPuKUAT/J3/2Vhdw6F5wBLSFj/8dEDTSI12mQq7gHuQJcRsDp/p2Wr99gEuoui9vy3QXrfo14QrmuMXNyBeRBgRo2ys/PftmDR56zVsDgxIgyuYnLdmhxM+BXGoVcm0wW3mSRts37mjLjFXFybW4YWqhuGnEiGt4siaX0lilG5n04mo6GDxHF1DVPgiGzEiLw0xkjIGd7f23FVLArqmFgGPURMdeffpr0nHCooG5KWddIaHRTpPnehfvdCuS1KX8l5o02643iY3mxm+JwfMNLj00anZLsFhALFEjRZpTFyvhnG1yUgAZajAzeeOGBEMx3e32s9uGzHZ0WCNU6O2bLBPh+ampkO2pq1Gv/Czkc89BWkuZonucfGlpm3+Clwv1da6QzEhbQYWbLmzDS0i2kASlFAnwFUJS1bn/1BvMbtAvLNgfU7IcU34o9j3tU1VdJs6Jers6LDeTy5gy7YJwg8F9ESlf54+i3C0DKLkCPYZwg==,iv:8lN5HhcsYzAxG//O8ukx1yG7atJS4bGcn7AIah+uPCY=,tag:rNlRFdHHARDlKoLq5/iXSQ==,type:str]
+    identity.pub: ENC[AES256_GCM,data:C1N3uDnh1NBuwyaRDyjcyRLUKisWMpE8ESAvh6ybZdwYYeKqaLCSAhOtrLu99LLHGnFhPhfMke5R6IRb/BY6hfuNKHqs0/Aawviu9Dpzr2hZDjnI3f7OeSP47/dV1fg2MFU2a9/ImS1HGEsrP5COapCu2qoipTJAcqW7sFpvGlU=,iv:eZ26G/Qs98oEq4V+xM/PJbAeoz6A89lE5bPdqpnTGnY=,tag:NttqqXH9UpQ31Cd2jTHCjg==,type:str]
+    known_hosts: ENC[AES256_GCM,data:2mtLFx4mx9tIOv02KE/VReUm4DvG6PHV1dOIvb8922rzTsaR+8dTxhg1S2knwf9g8YU2Pf98HtfYUpw9wgD99HujG2dRx3R2Q739gUl+zqURqAVblw+Nx3S2i0Oqws8ynXXpuIVCWvteSg6XUwFZhOpCS+25pgzC0Ajg8Q==,iv:WjxOA3c9EfxevRW3uxMt20kaoTuLdRMs49TdQSdTPbE=,tag:n2u02Q2J/ClVmhgAh+8+eQ==,type:str]
+kind: Secret
+metadata:
+    name: ellipsis-git-auth
+    namespace: monitoring
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA5N21VZHNJenhVendXUlhw
+            N3RaOUVLUlR2ekppY2RpcXc1cWg1MmJaREgwCjBEM0VrcUNiVUJ0eVRIR2dvb0Fy
+            dlJoMGJVZ3lrbjMwSE5XOFM0b3pmZlkKLS0tIFZxcW5WejEydFBZUFMyUlc2TG5m
+            STZiTW4zWHdOT2tsYkd5TUgwWVZ1RXMKYWI7TdZR1Jc5YHGM6fvEDnfcSZlEnYhN
+            9LLIBoERL2WVIPnBbVYB/aRYExhy2B1chEQCHbhJkTliSb/f8xCL2w==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ucjp64s2czgpcfx2adte56fku75d84pwhesnd2wgvnnz46v02euqww5gqw
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-20T00:51:44Z"
+    mac: ENC[AES256_GCM,data:t0907vJO8L79UpOTpI4auYJXj8mFTt+mF9/VFyms2+zv9HlIsjvhTLbWfUeZAgNhGzrpQVGjv4yv5EKNXCLeVhiJtwIaV+I7N4i2YMbcUW3/j+Gn8Nw7ocwrKpC9CwnpWaAiw4RWWijKqO5Tn8gT+lmiA1jTWAzmPUVhBtzt4Rk=,iv:mqhKiNwExrb07INYy1/aiqBV3/E6hm/6qIbyDB7GK9w=,tag:uRJE96w8k+XqCalVoJFmzQ==,type:str]
+    version: 3.13.3

@@ -7,6 +7,7 @@ resources:
   - grafana-tailnet.sops.yaml
   - alertmanager-telegram.sops.yaml
   - alertmanager-deadman.sops.yaml
+  - ellipsis-git-auth.sops.yaml
   - helmrelease.yaml
   - egress.yaml
   - target-down.yaml
