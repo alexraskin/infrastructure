@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: ellipsis-aws
+    namespace: monitoring
+type: Opaque
+stringData:
+    bucket: ENC[AES256_GCM,data:q4U7h3RxZMdezD55cHEkJhIbA458YrXvTcNPxFf5Jg==,iv:pNNA25NZqELtNZLHASjycLZHhKpWgBZF0jLYBXqWGIg=,tag:L2OEy7VJFgt5dSplJVh6MA==,type:str]
+    credentials: ENC[AES256_GCM,data:qLArUYU/mzQdL3EanlC6hs5FZmcVr61ueyYNf1f9jUf1pTnNiQeVL0SHt93SrYndP+pxh6DLBk/u74wpaBJ4Q2E8NKCGTH87Ff/ElmD468ZG+6gVrxdfcL9RFRfMNpilYcPsrmoukpsaszX6kHtg6hK99E22,iv:PvFUISUGYcIk49qkb6tChoYP7aXkO2JMgvbPhNPGiV4=,tag:2JpoRtFHEOgEChaESgvBbw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA4ek10ZXlUUWZDMExpYmpj
+            azlrQTJTRVZvMVpqL1JnbHZRa0wxK0FVZnpJCm9LY0xCN3FJZXpEVWZ3Z3hsMW11
+            QjZJWnkwbDJDNlhaMTc3VTlrQlllVDgKLS0tIG1hcHE3OTQzSWpWSDRUd3NFMi84
+            L1lVOG12ek1Jd1pRMGZYTVNpYXd1Wk0KQVZygI29H25HE5DsO3BoPPeVe9QlvkFY
+            SBQROhKH4DmrSGSBNkI3OjMlTqOWLqCT0AbMBn8K9JrQmwn+f2FrWg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ucjp64s2czgpcfx2adte56fku75d84pwhesnd2wgvnnz46v02euqww5gqw
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-20T01:05:33Z"
+    mac: ENC[AES256_GCM,data:dXb7URLK7ZrXsKxfBPHrb8avji0/Nxqmhr2FLVcUK5zHI4HGOS2Owm5HaZuwCm6XLmpHLGwLXrkSaE01qy+Pa5x2ODU8k5uZGVdSVdZj4pn1O1I7ilu+2PnUzzgcHINUXJQPTLoBbH/EnUDZB45Nrp8jsR9q9YxSXGB39H2nGII=,iv:E9gGaO5tki5MkDmilJDn9J1BN7Vvyi0IUCS/7YyryTc=,tag:D1gJ0SO3LLNs3j+4+krTQw==,type:str]
+    version: 3.13.3

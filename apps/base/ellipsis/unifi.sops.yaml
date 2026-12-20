@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: ellipsis-unifi
+    namespace: monitoring
+type: Opaque
+stringData:
+    UP_UNIFI_DEFAULT_URL: ENC[AES256_GCM,data:tjGNWN3iaQyBHqiWtleovJ5U,iv:0gGaMf4XC93z/otCpX/7UqQcbvpbnbnXSJQ2AeE8Hlk=,tag:A9hyqNsLXdW1CcL25SCrOA==,type:str]
+    UP_UNIFI_DEFAULT_API_KEY: ENC[AES256_GCM,data:dAwnBWsdCCWzywDFftE842ZxVxO8BMUPvRq6jjowl70=,iv:WUW22nL/cVe/sCYWZ1aBAJXj8X7v/UwOmNn499t6EQE=,tag:XXMevAlzmSfSjPBFS1Rljg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBXd2docnFHUm5wVU1kREdh
+            ZXlYY0pOWitFNG0wb09JbkxrWFgxOGFleUJjCnpLQmI4dldjTlIrL3ZIM2hiZm9M
+            ZHprZlBSRFFjYW9tQ2RocUFMamYxNUEKLS0tIFhGM1h3emd1WE4rS1U1c0lyQU9n
+            MEZlb2hWSUZLZFJqbTIwNWRUSWdUcTQKWXu2S088IQ/SeM7pDgnl467nuqWLrDn6
+            42epKPIEDx/r3EwDwX45gAtSB+EJgRD6xJ4Zd6q0A/cnE/JPBcCsqA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1ucjp64s2czgpcfx2adte56fku75d84pwhesnd2wgvnnz46v02euqww5gqw
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-20T01:18:45Z"
+    mac: ENC[AES256_GCM,data:CdOOcLZSR9Ak4H+aSQ+XQt0XE3C2qxRR5+w27Ap/RwDN2fFWBqVigE63naB1BMBlTlqUXoUnEHdELWo9IpLdRrW6BjZuznld0G0IpcxRlFxy16Xt7Jo9jXphzgMHRnvEkspVzbVpAD/ix5xEf+owbIXAFK+rmTATF/ZMd0vaPPE=,iv:xgM8slNGpG4e5l7taGkf5caxUfRNf3PgGL7limctYRU=,tag:aRi6SSf7exXJHsIGX4MpYg==,type:str]
+    version: 3.13.3
