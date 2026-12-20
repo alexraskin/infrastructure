@@ -39,6 +39,31 @@ spec:
                 path: /spec/template/spec/imagePullSecrets
                 value:
                   - name: ellipsis-ghcr
+          # Pin the console's self-signed cert; unpoller only pins when VERIFY_SSL is false.
+          - target:
+              group: apps
+              version: v1
+              kind: Deployment
+              name: ellipsis-unpoller
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: ellipsis-unpoller
+              spec:
+                template:
+                  spec:
+                    containers:
+                      - name: unpoller
+                        env:
+                          - {name: UP_UNIFI_DEFAULT_VERIFY_SSL, value: "false"}
+                          - {name: UP_UNIFI_DEFAULT_SSL_CERT_PATH_0, value: /etc/unifi-cert/unifi-console.pem}
+                        volumeMounts:
+                          - {name: unifi-cert, mountPath: /etc/unifi-cert, readOnly: true}
+                    volumes:
+                      - name: unifi-cert
+                        configMap:
+                          name: ellipsis-unifi-cert
   valuesFrom:
     - kind: Secret
       name: ellipsis-aws

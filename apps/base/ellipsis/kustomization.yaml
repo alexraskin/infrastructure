@@ -5,3 +5,10 @@ resources:
   - ghcr.sops.yaml
   - unifi.sops.yaml
   - flux.yaml
+configMapGenerator:
+  - name: ellipsis-unifi-cert
+    namespace: monitoring
+    files:
+      - unifi-console.pem
+    options:
+      disableNameSuffixHash: true
