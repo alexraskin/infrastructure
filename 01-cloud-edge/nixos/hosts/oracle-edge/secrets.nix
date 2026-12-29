@@ -10,6 +10,7 @@
 
     secrets = {
       tailscale_authkey = { };
+      wireguard_private_key = { };
       route53_access_key_id = { };
       route53_secret_access_key = { };
     };

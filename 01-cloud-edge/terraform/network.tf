@@ -71,6 +71,18 @@ resource "oci_core_security_list" "edge" {
     }
   }
 
+  ingress_security_rules {
+    protocol    = "17"
+    source      = "0.0.0.0/0"
+    stateless   = false
+    description = "WireGuard"
+
+    udp_options {
+      min = 443
+      max = 443
+    }
+  }
+
   # ingress_security_rules {
   #   protocol    = "6"
   #   source      = var.ssh_ingress_cidr

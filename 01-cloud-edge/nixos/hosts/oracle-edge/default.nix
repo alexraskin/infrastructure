@@ -10,6 +10,7 @@
     ./ssh-keys.nix
     ./secrets.nix
     ./tailscale.nix
+    ./wireguard.nix
     ./acme.nix
     ./haproxy.nix
     ./logging.nix
@@ -37,6 +38,9 @@
       allowedTCPPorts = [ 443 ];
       allowedUDPPorts = [ 41641 ];
       trustedInterfaces = [ "tailscale0" ];
+
+      # Without this NixOS silently ignores extraForwardRules.
+      filterForward = true;
 
       checkReversePath = "loose";
     };
